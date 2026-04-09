@@ -1,0 +1,21 @@
+version: '3'
+
+services:
+  db:
+    image: mongo
+    container_name: db
+
+  api:
+    build: ./backend
+    container_name: api
+    depends_on:
+      - db
+
+  ui:
+    build: ./frontend
+    container_name: ui
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+

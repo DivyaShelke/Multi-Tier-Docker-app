@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Multi-Tier Dockerized Web Application</title>
+</head>
+<body>
+
+    <h1>Secure Multi-Tier Dockerized Web Application</h1>
+    <h3>Hosted by Divya Shelke 🚀</h3>
+
+    <input id="msg" placeholder="Enter message">
+    <button onclick="save()">Save</button>
+
+    <h3>Saved Messages</h3>
+    <ul id="list"></ul>
+
+    <script>
+        function save() {
+            const message = document.getElementById("msg").value;
+
+            fetch("/save", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message })
+            })
+            .then(res => res.json())
+            .then(() => {
+                document.getElementById("msg").value = "";
+                load();
+            })
+            .catch(err => console.error("Save error:", err));
+        }
+
+        function load() {
+            fetch("/data")
+            .then(res => res.json())
+            .then(data => {
+                const list = document.getElementById("list");
+                list.innerHTML = "";
+
+                data.forEach(item => {
+                    const li = document.createElement("li");
+                    li.textContent = item.message;
+                    list.appendChild(li);
+                });
+            })
+            .catch(err => console.error("Load error:", err));
+        }
+
+        load();
+    </script>
+
+</body>
+</html>
